@@ -1,0 +1,182 @@
+/* @theme graph_paper */
+/* @theme graph-paper */
+/* Marp custom theme: graph_paper (alias graph-paper)
+ * Estilo relajado académico con fondo tipo papel cuadriculado suave.
+ * Paleta: verdes/grises suaves para baja fatiga visual en proyector.
+ * Asegura declaración @theme para que Marp CLI lo reconozca.
+ */
+
+@import 'default';
+
+:root {
+  /* Fondo más neutro y limpio para eliminar rosado heredado */
+  --bg-color: #ffffff;
+  --grid-color: rgba(60,90,70,0.12); /* líneas más suaves */
+  --grid-color-bold: rgba(60,90,70,0.25);
+  --text-color: #0f1814; /* mayor contraste */
+  --accent-color: #146144; /* verde más profundo */
+  --accent-soft: #e2f3eb;
+  --code-bg: #f3f8f5;
+  --heading-font: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --body-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --base-font-size: 0.95rem; /* tamaño base reducido */
+  --h1-size: 2.1rem;
+  --h2-size: 1.55rem;
+  --h3-size: 1.2rem;
+  --table-border: rgba(60,90,70,0.35);
+  --table-row-alt: rgba(20,97,68,0.06);
+}
+
+section {
+  font-family: var(--body-font);
+  color: var(--text-color);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--bg-color) 0 34px,
+      var(--grid-color) 34px 35px,
+      var(--bg-color) 35px 69px,
+      var(--grid-color-bold) 69px 70px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--bg-color) 0 34px,
+      var(--grid-color) 34px 35px,
+      var(--bg-color) 35px 69px,
+      var(--grid-color-bold) 69px 70px
+    );
+  background-color: var(--bg-color);
+  padding: 48px 60px 56px;
+  font-size: var(--base-font-size);
+  line-height: 1.36;
+  text-align: left; /* evitar centrado heredado */
+}
+
+/* Ajuste de padding superior cuando hay header persistente */
+section[data-marpit-header] {
+  padding-top: 90px; /* espacio para banda superior */
+}
+
+section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 92% 8%, rgba(46,128,92,0.08), transparent 60%);
+  pointer-events: none;
+}
+
+section h1, section h2, section h3 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  color: var(--accent-color);
+  text-align: left;
+}
+
+section h1 { font-size: var(--h1-size); margin-bottom: 0.6em; }
+section h2 { font-size: var(--h2-size); margin-bottom: 0.55em; }
+section h3 { font-size: var(--h3-size); margin-bottom: 0.5em; }
+
+/* Párrafos justificados para lectura tipo documento técnico */
+section p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+/* Listas alineadas a la izquierda, mantener buena legibilidad */
+section ul, section ol { text-align: left; }
+
+section ul, section ol { margin: 0.4em 0 0.6em; padding-left: 1.05em; }
+section li { margin: 0.35em 0; }
+section li::marker { color: var(--accent-color); }
+
+strong { color: var(--accent-color); }
+
+code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+
+blockquote {
+  border-left: 4px solid var(--accent-color);
+  padding: 0.4em 0.9em;
+  background: var(--accent-soft);
+  border-radius: 6px;
+  font-style: italic;
+}
+
+img { max-width: 70%; border: 2px solid var(--accent-soft); border-radius: 8px; box-shadow: 0 4px 14px -6px rgba(0,0,0,0.25); }
+
+/* Tablas más legibles */
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.6em 0 1.1em; }
+th, td { padding: 6px 10px; border: 1px solid var(--table-border); text-align: left; }
+thead th { background: var(--accent-soft); color: var(--accent-color); font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--table-row-alt); }
+tbody tr:hover { background: rgba(20,97,68,0.12); }
+
+/* Ajuste para bloques consecutivos: reducir espacio vertical excesivo */
+section h1 + p, section h2 + p, section h3 + p { margin-top: -0.2em; }
+section p + p { margin-top: 0.65em; }
+
+/* Enfatizar listas importantes (añadir ligera barra lateral cuando siguen a H2) */
+section h2 + ul { border-left: 3px solid var(--accent-soft); padding-left: 0.75em; }
+
+/* Pequeños badges para frases fuertes dentro de párrafos */
+strong { background: linear-gradient(90deg,var(--accent-soft),transparent); padding: 0 3px; border-radius: 3px; }
+
+/* Layout helpers */
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+footer, section footer { position: absolute; bottom: 14px; left: 44px; font-size: 0.65rem; color: #54665d; }
+
+/* Accessibility contrast tweak for projectors */
+@media print, (min-resolution: 110dpi) {
+  section { color: #16201c; }
+  section h1, section h2, section h3 { text-shadow: 0 1px 0 rgba(255,255,255,0.4); }
+}
+
+/* Minimal progress bar (optional) */
+section::before {
+  content: attr(data-marpit-pagination) "/" attr(data-marpit-pagination-total);
+  position: absolute;
+  top: 14px; right: 28px;
+  font-size: 0.55rem;
+  letter-spacing: 1px;
+  color: #5b766b;
+}
+
+/* Header persistente estilizado */
+section > header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 54px 9px;
+  background: linear-gradient(135deg, rgba(46,128,92,0.13) 0%, rgba(255,255,255,0.85) 90%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-bottom: 1px solid var(--accent-soft);
+  font-family: var(--heading-font);
+  font-size: 0.70rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  box-shadow: 0 2px 6px -3px rgba(0,0,0,0.25);
+}
+
+/* Pequeño marcador decorativo antes del texto del header */
+section > header::before {
+  content: "";
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  background: var(--accent-color);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Ajustes responsivos para pantallas más pequeñas */
+@media (max-width: 900px) {
+  section[data-marpit-header] { padding-top: 80px; }
+  section > header { font-size: 0.60rem; padding: 8px 38px 7px; }
+}
