@@ -1,0 +1,56 @@
+/* @theme humanitas */
+@import 'default';
+
+:root {
+  --forest: #1C4439;
+  --navy: #26284D;
+  --sky: #13A0F2;
+  --mint: #EAF5F2;
+  --ice: #F0F6FC;
+  --ink: #17211F;
+  --muted: #586662;
+  --paper: #FCFDFC;
+  --line: #C9D9D4;
+}
+section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Manifold, Arial, sans-serif;
+  font-size: 25px;
+  padding: 64px 78px;
+  line-height: 1.28;
+}
+h1, h2, h3 { color: var(--forest); font-weight: 700; letter-spacing: -0.035em; }
+h1 { font-size: 1.8em; margin-bottom: .3em; }
+h2 { font-size: 1.42em; margin: 0 0 .5em; }
+h3 { font-size: 1em; }
+p, li { color: var(--ink); }
+strong { color: var(--navy); }
+blockquote {
+  border-left: 7px solid var(--sky);
+  background: var(--ice);
+  color: var(--navy);
+  padding: 12px 22px;
+  margin: 18px 0;
+}
+table { font-size: .76em; width: 100%; border-collapse: collapse; }
+th { background: var(--forest); color: white; }
+td, th { padding: 9px 11px; border: 1px solid var(--line); }
+tr:nth-child(even) td { background: var(--mint); }
+code { color: var(--navy); background: var(--ice); }
+section.lead {
+  background: var(--mint);
+  color: var(--ink);
+  background-image: radial-gradient(circle at 92% 10%, #13A0F222 0 12%, transparent 12.2%), linear-gradient(135deg, var(--mint), var(--ice));
+}
+section.lead h1, section.lead h2, section.lead h3 { color: var(--forest); }
+section.lead p, section.lead strong { color: var(--navy); }
+section.lead h1 { font-size: 2.15em; max-width: 850px; }
+section.lead blockquote { background: #ffffffb8; border-color: var(--sky); color: var(--navy); }
+section.impact { background: var(--ice); }
+header { color: var(--muted); font-size: .58em; letter-spacing: .08em; text-transform: uppercase; }
+footer { color: var(--muted); font-size: .58em; }
+section::after { color: var(--muted); font-size: .6em; }
+/* Compact layouts for dense tables and diagrams. */
+section.compact { font-size: 21px; }
+section.compact table { font-size: .74em; }
